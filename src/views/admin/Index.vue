@@ -286,6 +286,12 @@ function showAsideChange() {
                   </el-icon>
                   <span>检测链接</span>
                 </el-menu-item>
+                <el-menu-item index="/super/defaultuser">
+                  <el-icon class="menu-icon">
+                    <Sugar />
+                  </el-icon>
+                  <span>默认用户</span>
+                </el-menu-item>
                 <el-menu-item index="/super/withdraw_set">
                   <el-icon class="menu-icon">
                     <CreditCard />

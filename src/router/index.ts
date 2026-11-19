@@ -211,22 +211,25 @@ const router = createRouter({
         }, {
           path: "deleteuser",
           component: () => import("@/views/admin/DeleteUser.vue")
-        },{
+        }, {
           //用户积分记录
-          path:"pointsrecord",
+          path: "pointsrecord",
           component: () => import("@/views/admin/PointsRecord.vue"),
-        },{
+        }, {
           //用户余额记录
-          path:"balancerecord",
+          path: "balancerecord",
           component: () => import("@/views/admin/BalanceRecord.vue"),
-        },{
+        }, {
           //用户支付记录
-          path:"payrecord",
+          path: "payrecord",
           component: () => import("@/views/admin/PayRecord.vue"),
-        },{
+        }, {
           //系统升级
-          path:"upgrade",
+          path: "upgrade",
           component: () => import("@/views/admin/Upgrade.vue"),
+        }, {
+          path: "defaultuser",
+          component: () => import("@/views/admin/DefaultUser.vue"),
         }
       ]
     }, {

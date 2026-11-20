@@ -23,7 +23,7 @@
             </el-form-item>
         </el-form>
 
-        <template #footer>前往88学子开放平台(<a href="https://open.88xuezi.com" target="_blank" >https://open.88xuezi.com</a>)获取</template>
+        <template #footer>前往88学子开放平台(<a href="https://open.88xuezi.cn" target="_blank" >https://open.88xuezi.cn</a>)获取</template>
     </el-card>
 </template>
 <script setup lang="ts">

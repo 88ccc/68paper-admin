@@ -24,7 +24,7 @@
         <div>
             <span style="font-size: 36px;font-weight: 800;margin: 15px 15px;">{{ balance }}</span> 元
         </div>
-        <el-button type="primary" tag="a" style="margin:15px 15px;" href="https://open.88xuezi.com" target="_blank">
+        <el-button type="primary" tag="a" style="margin:15px 15px;" href="https://open.88xuezi.cn" target="_blank">
             去充值
         </el-button>
     </el-card>

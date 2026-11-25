@@ -230,6 +230,9 @@ const router = createRouter({
         }, {
           path: "defaultuser",
           component: () => import("@/views/admin/DefaultUser.vue"),
+        }, {
+          path: "abnormaluser",
+          component: () => import("@/views/admin/AbnormalUser.vue"),
         }
       ]
     }, {

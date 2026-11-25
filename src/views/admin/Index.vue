@@ -153,6 +153,12 @@ function showAsideChange() {
                   </el-icon>
                   <span>删除用户</span>
                 </el-menu-item>
+                <el-menu-item index="/super/abnormaluser">
+                  <el-icon class="menu-icon">
+                    <Document />
+                  </el-icon>
+                  <span>异常用户</span>
+                </el-menu-item>
               </el-sub-menu>
               <el-sub-menu index="2">
                 <template #title>

@@ -32,6 +32,11 @@
                         提示：供货方最低零售价{{ rwData.low_price / 100 }}元/{{ unitstr }}
                     </div>
                 </el-form-item>
+                <el-form-item label="建议零售价">
+                    <el-input type="number" v-model="rwData.suggested_price">
+                        <template #append>元/{{ unitstr }}</template>
+                    </el-input>
+                </el-form-item>
 
 
                 <el-form-item label="状态">
@@ -79,7 +84,8 @@
                             {{ scope.row.price / 100 }}元/{{ convertNumberToUnit(scope.row.unit) }}
                         </template>
                     </el-table-column>
-                    <el-table-column v-if="hasInvite" label="邀请奖励" min-width="120" align="center" :show-overflow-tooltip="true">
+                    <el-table-column v-if="hasInvite" label="邀请奖励" min-width="120" align="center"
+                        :show-overflow-tooltip="true">
                         <template #default="scope">
                             {{ scope.row.reward / 100 }}元/{{ convertNumberToUnit(scope.row.unit) }}
                         </template>
@@ -164,6 +170,7 @@ interface CheckItem {
     unit: number;
     low_price: number;
     mini_price: number;
+    suggested_price: number;
     supplier_status: number;
     status: number;
     remark: string;
@@ -173,11 +180,12 @@ const rwData = ref<CheckItem>({
     id: '',
     name: '',
     price: 0,
-    reward:0,
+    reward: 0,
     cost: 0,
     unit: 0,
     low_price: 0,
     mini_price: 0,
+    suggested_price: 0,
     supplier_status: 0,
     status: 1,
     remark: '',
@@ -230,6 +238,7 @@ function editProduct(row: any) {
     rwData.value.price = Math.round(row.price / 100 * 100) / 100;
     rwData.value.reward = Math.round(row.reward / 100 * 100) / 100;
     rwData.value.mini_price = Math.round(row.mini_price / 100 * 100) / 100;
+    rwData.value.suggested_price = Math.round(row.suggested_price / 100 * 100) / 100;
     unitstr.value = convertNumberToUnit(row.unit);
     dialogVisible.value = true;
 }
@@ -250,9 +259,7 @@ function getDecimalDigits(num: number): number {
 }
 
 async function handleSubmit() {
-    console.log(rwData.value.price, rwData.value.mini_price);
-    console.log(getDecimalDigits(rwData.value.price), getDecimalDigits(rwData.value.mini_price));
-    if (getDecimalDigits(rwData.value.price) > 2 || getDecimalDigits(rwData.value.mini_price) > 2 || getDecimalDigits(rwData.value.reward) > 2) {
+    if (getDecimalDigits(rwData.value.price) > 2 || getDecimalDigits(rwData.value.mini_price) > 2 || getDecimalDigits(rwData.value.reward) > 2 || getDecimalDigits(rwData.value.suggested_price) > 2) {
         ElMessage.error("价格最多只能有两位小数");
         return;
     }
@@ -260,8 +267,9 @@ async function handleSubmit() {
     let price = Math.round(rwData.value.price * 100);
     let reward = Math.round(rwData.value.reward * 100);
     let cost = Math.round(rwData.value.cost * 100);
+    let suggested_price = Math.round(rwData.value.suggested_price * 100);
     let lir = price - cost - reward;
-    if(lir <0){
+    if (lir < 0) {
         ElMessage.error("供货价必须大于成本价和邀请奖励之和");
         return;
     }
@@ -270,6 +278,7 @@ async function handleSubmit() {
         id: rwData.value.id,
         price: price,
         mini_price: mini_price,
+        suggested_price: suggested_price,
         reward: reward,
         status: rwData.value.status,
         remark: rwData.value.remark
